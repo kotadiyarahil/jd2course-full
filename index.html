@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JD2Course — AI Learning & Career Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-icon">🎓</div>
+        <div>
+          <h2>JD2Course</h2>
+          <span class="badge">AI Studio</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="tabs">
+        <button data-tab="dashboard" class="nav-item active">
+          <span>📊</span> Dashboard
+        </button>
+        <button data-tab="create" class="nav-item">
+          <span>✨</span> New Course
+        </button>
+        <button data-tab="course" class="nav-item">
+          <span>📚</span> Active Course
+        </button>
+        <button data-tab="video" class="nav-item">
+          <span>🎬</span> AI Video Studio
+        </button>
+        <button data-tab="live" class="nav-item">
+          <span>🎥</span> Live Classroom
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="userBox" class="user-card">
+          <div class="avatar" id="userAvatar">G</div>
+          <div class="user-meta">
+            <strong id="userName">Guest Learner</strong>
+            <small id="userRole">Free Workspace</small>
+          </div>
+        </div>
+        <button id="authToggleBtn" class="btn-outline w-full">Sign In / Account</button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Learning Dashboard</h1>
+          <p id="pageSubtitle" class="muted">Track your AI-generated career paths, skills, and progress.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="primary" onclick="showTab('create')">+ Create Course from JD</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section id="dashboard" class="tab active">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Generated Courses</span>
+              <div class="kpi-value" id="kpiCourses">0</div>
+              <span class="kpi-trend ok">Ready to learn</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Modules Completed</span>
+              <div class="kpi-value" id="kpiModules">0</div>
+              <span class="kpi-trend">Across all tracks</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Skills Targeted</span>
+              <div class="kpi-value" id="kpiSkills">0</div>
+              <span class="kpi-trend">Extracted from JDs</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">AI Tutor Status</span>
+              <div class="kpi-value">Online</div>
+              <span class="kpi-trend ok">5 Agents Active</span>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Your Courses</h3>
+                <button class="btn-sm" onclick="loadDashboard()">↻ Refresh</button>
+              </div>
+              <div id="courseList" class="course-list">
+                <p class="muted">No courses yet. Click <b>+ Create Course from JD</b> to generate your first curriculum.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Skill Matrix & Readiness</h3>
+              <p class="muted">Skills extracted from your active target job description.</p>
+              <div id="dashboardSkills" class="skill-cloud">
+                <span class="muted">Generate or select a course to view skill breakdown.</span>
+              </div>
+              <hr class="divider" />
+              <h4>Multi-Agent Pipeline</h4>
+              <ul class="agent-status-list">
+                <li><span class="dot ok"></span> <b>Analyzer Agent</b> — Extracts must-have & nice-to-have skills</li>
+                <li><span class="dot ok"></span> <b>Curriculum Agent</b> — Builds 6–8 structured modules & quizzes</li>
+                <li><span class="dot ok"></span> <b>Resource Agent</b> — Curates free docs & YouTube tutorials</li>
+                <li><span class="dot ok"></span> <b>Video Scripter</b> — Generates narrated slide decks</li>
+                <li><span class="dot ok"></span> <b>Live AI Tutor</b> — Real-time WebSocket Q&A</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="create" class="tab">
+          <div class="card">
+            <h3>Paste Job Description</h3>
+            <p class="muted">Our 5-agent AI pipeline will analyze the role requirements and generate a complete syllabus, quizzes, narrated video slides, and interview prep.</p>
+            <textarea id="jd" rows="12" placeholder="Paste the full job description here (responsibilities, requirements, tech stack)..."></textarea>
+            <div class="row-actions">
+              <button id="go" class="primary">🚀 Generate Full Course</button>
+              <button id="sampleJd" class="btn-outline">Load Sample JD</button>
+            </div>
+            <ul id="log" class="pipeline-log"></ul>
+          </div>
+        </section>
+
+        <section id="course" class="tab">
+          <div class="card empty-state">
+            <h3>No Active Course Selected</h3>
+            <p class="muted">Select a course from your Dashboard or generate a new one from a job description.</p>
+            <button class="primary" onclick="showTab('create')">Create a Course</button>
+          </div>
+        </section>
+
+        <section id="video" class="tab">
+          <div class="card empty-state">
+            <h3>AI Video Lesson Studio</h3>
+            <p class="muted">Generate a course first to unlock narrated AI slide presentations for every module.</p>
+          </div>
+        </section>
+
+        <section id="live" class="tab">
+          <div class="live-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Live Study Room (Jitsi HD)</h3>
+                <button id="joinVideo" class="primary">Join Video Room</button>
+              </div>
+              <div id="jitsi">
+                <div class="jitsi-placeholder">Click <b>Join Video Room</b> to start camera & screen sharing</div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Class Chat & AI Tutor</h3>
+              <p class="muted" style="font-size:13px">Type <code>@ai</code> followed by your question to ask the AI Tutor.</p>
+              <div id="chat"></div>
+              <form id="chatForm">
+                <input id="name" placeholder="Your display name" value="Student" />
+                <div class="chat-input-row">
+                  <input id="msg" placeholder="Ask @ai or message the room..." />
+                  <button class="primary">Send</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 id="authModalTitle">Sign In to JD2Course</h3>
+        <button id="closeModal" class="btn-sm">✕</button>
+      </div>
+      <form id="authForm">
+        <div id="signupFields" class="hidden">
+          <label>Full Name</label>
+          <input id="authName" placeholder="Alex Rivera" />
+          <label>Role</label>
+          <select id="authRole">
+            <option value="student">Student</option>
+            <option value="intern">Intern</option>
+            <option value="company">Company / Team</option>
+          </select>
+          <div id="orgWrap" class="hidden">
+            <label>Company Name</label>
+            <input id="authOrg" placeholder="Acme Corp" />
+          </div>
+        </div>
+        <label>Email</label>
+        <input id="authEmail" type="email" required placeholder="you@example.com" />
+        <label>Password (min 8 chars)</label>
+        <input id="authPass" type="password" required placeholder="••••••••" />
+        <button type="submit" class="primary w-full" id="authSubmitBtn">Sign In</button>
+      </form>
+      <p class="muted" style="text-align:center; margin-top:12px;">
+        <a href="#" id="switchAuthMode">Need an account? Sign up</a>
+      </p>
+      <div id="logoutSection" class="hidden" style="margin-top:12px; text-align:center;">
+        <button id="logoutBtn" class="btn-outline w-full">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

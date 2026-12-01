@@ -1,0 +1,16 @@
+{
+  "name": "jd2course-ai",
+  "version": "1.0.0",
+  "description": "Paste a job description -> AI agents build a course, AI video lessons, dashboard, and a live room",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  }
+}
